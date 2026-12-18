@@ -1,7 +1,6 @@
 # @bezel-labs/loupe
 
-Small runtime helpers for a Storybook preview: resolve the initial theme context and load
-design-token web fonts. Zero dependencies, browser-only.
+Runtime helpers for theme selection, embedded Bezel previews and design-token web fonts.
 
 ## Install
 
@@ -23,6 +22,30 @@ import { resolveInitialContext } from "@bezel-labs/loupe"
 
 const context = resolveInitialContext({ contexts: ["default", "dark", "light"] })
 ```
+
+### `createThemeSelector`
+
+Use the same theme selection logic in any UI. The app renders its own dropdown
+and applies the selected tokens. Use one selector per preview document.
+
+```ts
+import { createThemeSelector } from "@bezel-labs/loupe"
+
+const selector = createThemeSelector(["default", "dark"])
+const unsubscribe = selector.subscribe(({ themes, selected, live }) => {
+  // Render the options and apply the selected theme here.
+})
+const disconnect = selector.connect(origin => origin === "https://app.bezel.new")
+// In your dropdown's change handler, call selector.select(id).
+// On teardown, call disconnect() and unsubscribe().
+```
+
+Read initial state with `getSnapshot()`. React apps can use `useSyncExternalStore`
+with `subscribe` and `getSnapshot`. Only messages from the embedding parent
+that pass the origin check can supply the project list. Older hosts can provide
+theme names through `setFallbackThemes(names)` after validating incoming CSS.
+An explicit list takes precedence, including themes with no overrides. When the
+selected theme disappears, the selection returns to Default.
 
 ### `loadFonts` — inject design-token web fonts
 

@@ -46,7 +46,7 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "prepare": "husky"
+    "prepare": "husky && npm run build"
   },
   "dependencies": {
     "tslib": "^2.3.0"

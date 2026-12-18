@@ -29,7 +29,7 @@ const GLOBALS_PARAM = "globals"
  */
 const CONTEXT_NAME_RE = /^[a-zA-Z][a-zA-Z0-9_-]*$/
 
-function isValidContextName(value: unknown): value is Context {
+export function isValidContextName(value: unknown): value is Context {
   return typeof value === "string" && CONTEXT_NAME_RE.test(value)
 }
 
